@@ -35,4 +35,5 @@ The uniform profiles of a session match git's model, where a repository is reada
 not at all. Access ([0002](0002-agents-token-as-password.md)) maps directly onto the session's
 profiles. Work that spans several sessions spans several repositories. Objects that do not live
 in a session are not reachable through git under this cut. When a repository is created for a
-session that already exists, it is open from when on the history appears.
+session that already exists, it is open whether the repository starts with the session's
+current state or also carries generated commits for the session's earlier versions.

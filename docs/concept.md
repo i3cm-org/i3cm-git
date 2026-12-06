@@ -25,11 +25,12 @@ version, or it is rejected.
 
 git works differently. A commit is made on the client, without the server, but it is an
 intermediate state that the next push transfers to the server. A push transfers all commits since
-the last common state, not only the last one. From this follows one requirement:
+the last common state, not only the last one. From this follows the premise, a requirement the
+maintainers have stated and not one of the options:
 
-> **Every state that can reach the server must be valid.**
+> **Every state that can reach the server must be valid in i3cm's terms.**
 
-The question is where and when that is checked.
+The open question is only where and when that is checked.
 
 | Place | Who decides | Consequence |
 |---|---|---|
@@ -48,8 +49,11 @@ the mounted file system or a tool on the client. A check at push time needs the 
 | Mounted file system (FUSE) | the objects of a tenant as files and folders, in views by type | Every close of a written file is one order. A rejected write fails on `fsync` or `close`; many programs ignore errors on close, so often only `/.i3cm-errors` at the root of the mount shows it. Rules across several files are findings; `i3cm session commit` refuses while findings are open. |
 | Command-line tools | `i3cm` tools that call the server directly | Every call is one order. `sed -i` over many files is one order: all or nothing. |
 
-git is not one of these paths today. There is no `.git` in the mount; git can only mirror a
-session from outside, read-only, and there is no synchronisation with git in both directions.
+git is not one of these paths today. A session can be exported to git as a read-only mirror
+from outside; inside the mount there is no `.git`, and `git init` there is an error; a two-way
+synchronisation with git is not provided. Approach 3 is bound by these rules; approaches 1, 2
+and 4 would need them changed in the kernel's session design (open,
+[decision 0006](decisions/0006-relation-to-the-session-export-and-the-mount.md)).
 The closest model is the module studio, which writes the state of a module repository in one
 order and leaves versions, branches and merges to git.
 
@@ -92,7 +96,8 @@ The cut is open; the working assumption is one repository per session (see
   .gitignore           generated: transient names
 ```
 
-`refs/heads/main` is the live state; frozen states are `refs/tags/<name>`. Not in the tree:
+`refs/heads/main` is the live state; frozen states become tags, proposed in the form
+`refs/tags/<name>`. Not in the tree:
 generated files (indexes, lists of findings), because they change with every order of someone
 else; objects outside the session, because the right to read them can end; subscriptions.
 
@@ -126,8 +131,9 @@ because every silent change separates the client from the server (*to be verifie
 2. **Rights per reader.** Versions a reader may not see appear as hidden. Within a session the
    rights on its files are uniform; readers who may not see old versions get only a shallow clone
    (*to be verified*).
-3. **Redaction** changes all versions of an object in place and freezes them. Rewriting git
-   history is ruled out (see [decision 0003](decisions/0003-history-is-never-rewritten.md)).
+3. **Redaction**, as things stand today, changes all versions of an object in place and freezes
+   them; redaction itself is still under discussion. Rewriting git history to redact is ruled
+   out (see [decision 0003](decisions/0003-history-is-never-rewritten.md)).
 4. **Large content** of up to 16 GiB per object; git handles this badly.
 
 ## 4. The approaches
@@ -209,7 +215,9 @@ the network.
 **Idea.** The git working tree is the mount of the session. The git directory lies outside the
 mount and is addressed only through `GIT_DIR` and `GIT_WORK_TREE`, so no `.git` appears in the
 mount. git serves locally for history, branches and diffs, or a tool on top offers these
-git-like operations. There is no remote: the mount *is* the server.
+git-like operations. There is no remote: the mount *is* the server. The approach is bound by the
+rule that there is no `.git` inside the mount and leaves the read-only export unchanged
+([decision 0006](decisions/0006-relation-to-the-session-export-and-the-mount.md)).
 
 **Where the check happens.** On the server, when files are written through the mount, as today.
 Rules across several files are checked when the session is committed (`i3cm session commit`),
@@ -344,7 +352,7 @@ Probably one repository per session, to be weighed against one per room or one p
 
 ### 7.3 Redaction
 
-History is never rewritten, not even to redact
+History is never rewritten to redact
 ([decision 0003](decisions/0003-history-is-never-rewritten.md)). How redaction works on the git
 path is open and belongs to the general discussion on redaction in i3cm. Ways seen so far, all
 *to be verified*:
@@ -354,7 +362,8 @@ path is open and belongs to the general discussion on redaction in i3cm. Ways se
 | (a) no git history on the server (approaches 2, 3) | old content in the agents' local repositories, as with an export | unchanged locally | not affected |
 | (b) pointers instead of content: the tree carries `_id` and version, the bytes come through the API | only pointers in git | stable | pointers deliver redacted content after a restore |
 | (c) shallow clones only | packs with old content on the server, not delivered | stable | packs in the backup with old content |
-| (d) wait for the general discussion | depending on the form | depending on the form | depending on the form |
+| (d) no history before an anchor: the repository starts at a fixed state, older versions stay reachable only through the API | nothing before the anchor in git | stable from the anchor on | not affected before the anchor |
+| (e) wait for the general discussion | depending on the form | depending on the form | depending on the form |
 
 Way (b) costs a filter on the client and breaks `git diff` for such files.
 
@@ -364,10 +373,17 @@ Way (b) costs a filter on the client and breaks `git diff` for such files.
 - **The way back.** How the agent learns that the server shows a change differently from how it
   was sent. Options: refuse unless byte-identical (does not tolerate writing hooks); a follow-up
   commit on top that `git pull --ff-only` fetches (matches git usage); rewrite the transferred
-  commit (needs `--force` and is ruled out by decision 0003). On the mount the server's form
+  commit (needs `--force`; ruled out if the rule of decision 0003 applies to history in
+  general). On the mount the server's form
   always shows, as a local change in `git status`.
-- **Force-push and rebase of pushed commits.** That the server refuses non-fast-forward pushes
-  follows from decision 0003; how this looks on each approach is open.
+- **Force-push and rebase of pushed commits.** Decision 0003 rules out rewriting history to
+  redact. Whether the rule applies to history in general, and thus whether the server refuses
+  non-fast-forward pushes, is open; so is how this looks on each approach.
+- **Branches, merge and reset.** Whether agents need branches, merges and a reset to an earlier
+  state within a session, and how each approach would offer them.
+- **Relation to the session export and the mount.** Whether the git path is an additional
+  writing path next to the read-only export, replaces it, or is only the tool on top of the mount
+  ([decision 0006](decisions/0006-relation-to-the-session-export-and-the-mount.md)).
 - **Large folders.** How the approaches behave with many files and large parts; whether Git LFS,
   partial clone or sparse checkout help. git and i3cm hash content differently, so their hashes
   never match.

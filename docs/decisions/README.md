@@ -16,6 +16,7 @@ The background to all records is the [concept](../concept.md). New records start
 |---|---|---|
 | [0001](0001-git-is-an-independent-access-path.md) | git is an access path of its own, independent of the HTTP API, the mounted file system and the command-line tools | accepted |
 | [0002](0002-agents-token-as-password.md) | Where a git remote exists, the agent's token is the password over HTTPS, with the permissions of the session's profiles | accepted |
-| [0003](0003-history-is-never-rewritten.md) | History is never rewritten, not even to redact (how redaction works stays open) | accepted |
+| [0003](0003-history-is-never-rewritten.md) | History is never rewritten to redact | accepted |
 | [0004](0004-where-integrity-is-checked.md) | Where integrity is checked: on push, on commit, on write, or a mixed form | open |
 | [0005](0005-one-repository-per-session.md) | One repository per session | proposed |
+| [0006](0006-relation-to-the-session-export-and-the-mount.md) | Relation to the read-only session export and the mount: additional writing path, replacement, or only the tool on top of the mount | open |

@@ -16,6 +16,12 @@ time needs either the mounted file system or a tool on the client; a check at pu
 server. The approaches are described in full in the [concept, section 4](../concept.md#4-the-approaches)
 and compared in [section 5](../concept.md#5-comparison).
 
+## Premise
+
+Every state that can reach the server must be valid in i3cm's terms. This is the maintainers'
+stated requirement, not one of the options; the options differ only in where and when it is
+checked.
+
 ## Options
 
 The options are equals; the numbering is not a ranking.

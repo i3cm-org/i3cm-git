@@ -16,13 +16,13 @@ Tying it to one path in advance would also decide the core question of where int
 
 ## Decision
 
-1. git is an access path of its own. It does not depend on the HTTP API, the mounted file system
-   or the command-line tools, and none of them depends on it.
-2. Its shape is not fixed by this decision. A server that speaks the git protocol, a git-like
-   tool on the client, a tool on top of the mounted file system, or a mixed form are all valid
-   outcomes. A tool on top of the mounted file system alone would be a complete answer.
-3. Whatever the shape, the git path uses the same objects, rooms, profiles and versions as the
-   other paths. It adds no rights model and no store of truth of its own.
+1. git is an access path of its own: it is decided on its own merits, and it is not a feature
+   that one of the other paths (the HTTP API, the mounted file system, the command-line tools)
+   has to provide. None of the other paths depends on it.
+2. Independent does not mean built without the other paths. Its shape is not fixed by this
+   decision: a server that speaks the git protocol, a git-like tool on the client that calls the
+   server, a tool on top of the mounted file system, or a mixed form are all valid outcomes. A
+   tool on top of the mounted file system alone would be a complete answer.
 
 ## Alternatives considered
 

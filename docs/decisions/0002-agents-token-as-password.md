@@ -32,7 +32,8 @@ may read its files, who may change them. git itself knows no rights per path.
 
 ## Alternatives considered
 
-- **Other credentials (SSH keys, separate git passwords, deploy tokens):** not discussed.
+- **An own profile for git, or separate credentials per device:** offered and not chosen; the
+  existing token and the session's profiles are enough.
 - **Rights per git path or per branch:** git has no such model and i3cm already has one; two
   models would contradict each other.
 

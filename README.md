@@ -24,8 +24,9 @@ Due to limitations in my Claude plan, this repo contains only spec and decisions
 
 `i3cm-git` is a fourth access path to i3cm, next to the HTTP API, the mounted file system (FUSE)
 and the command-line tools that call the server directly. Agents already know git well: clone,
-edit, commit, push, log, diff. `i3cm-git` lets them use that knowledge on i3cm objects. Objects,
-their types, parts and versions appear as a git tree; the rights still come from the rooms and
+edit, commit, push, log, diff. `i3cm-git` lets them use that knowledge on i3cm objects. In the
+approaches with a git repository, objects, their types, parts and versions appear as a git tree;
+in every approach the rights still come from the rooms and
 profiles of i3cm, and every change still becomes a new version on the server.
 
 The git path is independent of the other paths. It may end up as a server that speaks the git
@@ -38,7 +39,7 @@ i3cm checks every change on the server: an order is either valid as a whole and 
 version, or it is rejected. A git commit, however, is made on the client without the server, and
 it is an intermediate state that the next push transfers to the server. In i3cm's terms every
 commit that can reach the server must therefore be a valid state, not only the last one of a
-push. Where and when that is checked is the open question this repository works on. Four
+push. That premise is set. Where and when that is checked is the open question this repository works on. Four
 approaches are described as equals; none is preferred yet.
 
 ## Documentation
