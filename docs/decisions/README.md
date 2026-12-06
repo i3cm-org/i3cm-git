@@ -1,0 +1,21 @@
+# Design decisions
+
+Decisions that shape `i3cm-git`, in the format of MADR (Markdown Architectural Decision
+Records). Each record states its context, the decision, the alternatives considered and the
+consequences. A record is never rewritten in substance: a later decision supersedes it and the
+old record points to its successor. Decisions of the i3cm kernel are not repeated here.
+
+Status `accepted` means settled. `proposed` means the likely answer, not yet settled. `open`
+means the question is recorded with its options and no option is chosen; such a record lists
+options instead of a decision and is replaced by a decided record once the question is settled.
+
+The background to all records is the [concept](../concept.md). New records start from
+[the template](0000-template.md).
+
+| Record | Decision | Status |
+|---|---|---|
+| [0001](0001-git-is-an-independent-access-path.md) | git is an access path of its own, independent of the HTTP API, the mounted file system and the command-line tools | accepted |
+| [0002](0002-agents-token-as-password.md) | Where a git remote exists, the agent's token is the password over HTTPS, with the permissions of the session's profiles | accepted |
+| [0003](0003-history-is-never-rewritten.md) | History is never rewritten, not even to redact (how redaction works stays open) | accepted |
+| [0004](0004-where-integrity-is-checked.md) | Where integrity is checked: on push, on commit, on write, or a mixed form | open |
+| [0005](0005-one-repository-per-session.md) | One repository per session | proposed |
