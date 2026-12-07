@@ -6,22 +6,23 @@
 ## Context
 
 Several approaches to the git path have a git remote: a server that speaks the git protocol, and
-the mixed forms built on it. git clients authenticate to an HTTPS remote with a user name and a
-password. Agents already hold a token for the HTTP API.
+the mixed forms built on it. git clients authenticate to such a remote with git's password
+authentication over HTTP: a user name and a password. Agents already hold a token for the HTTP
+API.
 
 The rights in i3cm come from profiles in rooms. A session has uniform profiles at its root: who
 may read its files, who may change them. git itself knows no rights per path.
 
 ## Decision
 
-1. Where the git path has a git remote, the agent authenticates over HTTPS with its token as the
-   password.
+1. Where the git path has a git remote, the agent authenticates with git's password
+   authentication over HTTP, in practice HTTPS, with its token as the password.
 2. The agent gets the permissions of the session, through its profiles: reading to clone and
    fetch, writing to push.
 
 ## Details still to be confirmed (not decided)
 
-- Whether the remote is reached over HTTPS only.
+- Whether other transports (SSH) are offered at all.
 - That the user name carries no rights and what counts is the account of the token.
 - That readers who may not see old versions get only a shallow clone (to be verified).
 - That the git author and committer stay text, while the version on the server records the
@@ -32,8 +33,8 @@ may read its files, who may change them. git itself knows no rights per path.
 
 ## Alternatives considered
 
-- **An own profile for git, or separate credentials per device:** offered and not chosen; the
-  existing token and the session's profiles are enough.
+- **A dedicated profile for git, or separate credentials per device:** considered and not
+  chosen; the existing token and the session's profiles are enough.
 - **Rights per git path or per branch:** git has no such model and i3cm already has one; two
   models would contradict each other.
 
@@ -41,5 +42,6 @@ may read its files, who may change them. git itself knows no rights per path.
 
 An agent that can use the HTTP API can use the git remote with the same token. Rights stay with
 the profiles of the session. Approaches without a remote are not affected: a tool on top of the
-mounted file system uses the access of the mount, and a git-like tool on the client uses the
-token as an API client.
+mounted file system uses the access of the mount, and a git-like tool on the client (2a) uses
+the token as an API client. A remote helper (2b) is configured as a git remote but talks to the
+HTTP API; it too uses the token as an API client, with the same permissions.

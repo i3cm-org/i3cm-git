@@ -20,8 +20,9 @@ Tying it to one path in advance would also decide the core question of where int
    that one of the other paths (the HTTP API, the mounted file system, the command-line tools)
    has to provide. None of the other paths depends on it.
 2. Independent does not mean built without the other paths. Its shape is not fixed by this
-   decision: a server that speaks the git protocol, a git-like tool on the client that calls the
-   server, a tool on top of the mounted file system, or a mixed form are all valid outcomes. A
+   decision: a server that speaks the git protocol, a git-like tool or a remote helper on the
+   client that calls the server, a tool on top of the mounted file system, or a mixed form are all
+   valid outcomes. A
    tool on top of the mounted file system alone would be a complete answer.
 
 ## Alternatives considered

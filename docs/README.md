@@ -9,19 +9,27 @@ itself knows no rights per path.
 
 ## The core question
 
-i3cm checks every change on the server. An order (an atomic change, in API terms) is either valid
-as a whole and becomes a new version, or it is rejected; nothing is overwritten. A git commit is
-made on the client, without the server, but it is an intermediate state that the next push
-transfers to the server. The premise, stated by the maintainers: every state that can reach the
-server must be valid in i3cm's terms, not only the last one of a push.
+i3cm checks every change on the server. An order (one atomic change, in API terms) is either
+valid as a whole and becomes a new version, or it is rejected; nothing is overwritten. A git
+commit is made on the client, without the server, but it is an intermediate state that the next
+push transfers to the server. The premise, stated by the maintainers: every state that can reach
+the server must be valid in i3cm's terms, not only the last one of a push. Valid has two levels:
+a state with a write error is refused; a state with a finding (a rule across several files is
+violated) is accepted and the finding is reported.
 
-Where and when that is checked is the open core question. Four approaches are described as
-equals, in the same structure, without a recommendation:
+Where and when that is checked is the open core question. Four approaches, with variants, are
+described as equals, in the same structure, without a recommendation:
 
-1. The server speaks the git protocol and checks on push.
-2. A git-like tool on the client checks each commit with the server.
-3. A tool on top of the mounted file system; every write is checked as today.
-4. Mixed forms: an optional early check plus a binding one.
+1. The server speaks the git protocol and checks on push (variants 1a, 1b, 1b′, 1c, 1c′, 1d).
+2. A tool on the client translates git work into orders: a git-like tool (2a) or a remote helper
+   for plain git (2b).
+3. On top of the mounted file system, where every write is checked as today: a tool with
+   git-like operations (3a), plain git over the mount (3b), or the git directory on a mount (3c).
+4. Mixed forms: an optional early check plus a binding one (4a to 4d).
+
+The core question was first put up for comments in
+[Discussion #41](https://github.com/orgs/i3cm-org/discussions/41); where it and these pages
+differ, these pages are the current state.
 
 ## Where to start
 
@@ -31,15 +39,16 @@ equals, in the same structure, without a recommendation:
 | Compare the approaches side by side | [concept.md, comparison](concept.md#5-comparison) |
 | See what a decision needs: criteria and experiments | [concept.md, what a decision needs](concept.md#6-what-a-decision-needs) |
 | Know what is decided and why | [decisions/](decisions/README.md) |
-| Comment on the core question | the [Discussions](https://github.com/i3cm-org/i3cm-base/discussions) of i3cm |
+| Comment on the core question | [Discussion #41](https://github.com/orgs/i3cm-org/discussions/41) and the [Discussions](https://github.com/i3cm-org/i3cm-base/discussions) of i3cm |
 
 ## What is decided
 
 | Topic | State | Record |
 |---|---|---|
 | The git path is independent of the other access paths; a tool on top of the mounted file system alone is a valid outcome | accepted | [0001](decisions/0001-git-is-an-independent-access-path.md) |
-| Where a git remote exists: the agent's token as the password over HTTPS, with the permissions of the session's profiles | accepted | [0002](decisions/0002-agents-token-as-password.md) |
-| History is never rewritten to redact | accepted | [0003](decisions/0003-history-is-never-rewritten.md) |
+| Where a git remote exists: the agent's token as the password (git's password authentication over HTTP, in practice HTTPS), with the permissions of the session's profiles | accepted | [0002](decisions/0002-agents-token-as-password.md) |
+| History is never rewritten, in general; redaction purges content and never rewrites git history; the server refuses non-fast-forward pushes, local rewriting before a push stays the client's business | accepted | [0003](decisions/0003-history-is-never-rewritten.md) |
+| Premise: every state that can reach the server must be valid in i3cm's terms (write error refused, finding reported) | set | [0004, premise](decisions/0004-where-integrity-is-checked.md#premise) |
 
 ## What is open
 
@@ -47,10 +56,10 @@ equals, in the same structure, without a recommendation:
 |---|---|---|
 | Where integrity is checked: on push, on commit, on write, or a mixed form | open | [0004](decisions/0004-where-integrity-is-checked.md) |
 | One repository per session | proposed | [0005](decisions/0005-one-repository-per-session.md) |
-| How redaction works without rewriting history; whether the rule applies to history in general (non-fast-forward pushes) | open | [0003](decisions/0003-history-is-never-rewritten.md), [concept.md](concept.md#73-redaction) |
-| How a rejected commit is reported and what the agent does next | open | [concept.md](concept.md#7-open-points) |
-| What the agent sees when the server stores a change in a different form than it was sent | open | [concept.md](concept.md#7-open-points) |
-| How the approaches behave with many files and large parts | open | [concept.md](concept.md#7-open-points) |
+| How redaction works on the git path | open | [concept.md](concept.md#73-redaction), [Discussion #21](https://github.com/orgs/i3cm-org/discussions/21) |
+| How a rejected commit is reported and what the agent does next | open | [concept.md](concept.md#74-further-open-points) |
+| What the agent sees when the server stores a change in a different form than it was sent | open | [concept.md](concept.md#74-further-open-points) |
+| How the approaches behave with many files and large parts | open | [concept.md](concept.md#74-further-open-points) |
 | Branches, merge and reset to an earlier state within a session | open | [concept.md](concept.md#74-further-open-points) |
 | Relation to the read-only session export and the no-`.git`-in-the-mount rule | open | [0006](decisions/0006-relation-to-the-session-export-and-the-mount.md) |
 

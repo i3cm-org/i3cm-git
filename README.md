@@ -30,27 +30,30 @@ in every approach the rights still come from the rooms and
 profiles of i3cm, and every change still becomes a new version on the server.
 
 The git path is independent of the other paths. It may end up as a server that speaks the git
-protocol, as a git-like tool on the client, or as a tool on top of the mounted file system; each
-of these is a valid outcome.
+protocol, as a git-like tool or a remote helper on the client, as a tool on top of the mounted
+file system, or as a mixed form; each of these is a valid outcome.
 
 ### The core question
 
-i3cm checks every change on the server: an order is either valid as a whole and becomes a new
-version, or it is rejected. A git commit, however, is made on the client without the server, and
-it is an intermediate state that the next push transfers to the server. In i3cm's terms every
-commit that can reach the server must therefore be a valid state, not only the last one of a
-push. That premise is set. Where and when that is checked is the open question this repository works on. Four
-approaches are described as equals; none is preferred yet.
+i3cm checks every change on the server: an order (one atomic change) is either valid as a whole
+and becomes a new version, or it is rejected. A git commit, however, is made on the client without
+the server, and it is an intermediate state that the next push transfers to the server. In i3cm's
+terms every state that can reach the server must therefore be valid, not only the last one of a
+push. That premise is set. Where and when that is checked is the open question this repository
+works on. Four approaches, with variants, are described as equals; none is preferred.
 
 ## Documentation
 
 The reference documentation is in [docs/](docs/README.md):
 
 - [docs/concept.md](docs/concept.md): the three existing access paths, how i3cm objects map onto
-  git, the core question, the four approaches and what a decision needs.
+  git, the core question, the four approaches with their variants and what a decision needs.
 - [docs/decisions/](docs/decisions/README.md): the design decisions, decided and open.
 
-Comments on the core question are welcome in the
+The core question was first put up for comments in
+[Discussion #41](https://github.com/orgs/i3cm-org/discussions/41); redaction, which the git path
+depends on, is discussed in [Discussion #21](https://github.com/orgs/i3cm-org/discussions/21).
+Comments are welcome there and in the
 [Discussions](https://github.com/i3cm-org/i3cm-base/discussions).
 
 ## License
