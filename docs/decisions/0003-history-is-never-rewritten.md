@@ -24,8 +24,10 @@ content: it purges content and records a new backup entry. Its form is still und
    general discussion on redaction in i3cm; the ways seen so far are listed in the
    [concept, section 7.3](../concept.md#73-redaction).
 3. Wherever the server keeps git history, it refuses non-fast-forward pushes; force-push is
-   excluded. Rewriting local history before a push (`commit --amend`, `rebase`, `reset --soft`)
-   stays the client's business.
+   excluded. Rewriting local history before a push (`commit --amend`, `rebase`, `reset --soft`,
+   `pull --rebase`) stays the client's business. Where a ref on the server moves with every commit
+   (variant 3c), amending or rebasing commits already on `main` is such a non-fast-forward change
+   and is refused.
 
 ## Alternatives considered
 
@@ -38,8 +40,7 @@ content: it purges content and records a new backup entry. Its form is still und
 ## Consequences
 
 Redaction needs its own answer: no git history on the server, pointers instead of content,
-shallow clones only, no history before an anchor, or a form that follows from the general
-discussion. Until then, any approach that keeps git history on the server keeps old content
+shallow clones only, or a form that follows from the general discussion. Until then, any approach that keeps git history on the server keeps old content
 there. A difference between what was sent and what the server stores must come back as a
 follow-up commit or a refusal, not as a rewritten commit
 ([concept, section 7.4](../concept.md#74-further-open-points)). An agent whose push is refused as

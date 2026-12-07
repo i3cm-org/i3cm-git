@@ -12,10 +12,12 @@ itself knows no rights per path.
 i3cm checks every change on the server. An order (one atomic change, in API terms) is either
 valid as a whole and becomes a new version, or it is rejected; nothing is overwritten. A git
 commit is made on the client, without the server, but it is an intermediate state that the next
-push transfers to the server. The premise, stated by the maintainers: every state that can reach
-the server must be valid in i3cm's terms, not only the last one of a push. Valid has two levels:
-a state with a write error is refused; a state with a finding (a rule across several files is
-violated) is accepted and the finding is reported.
+push transfers to the server. The premise, set by the maintainers: every state that can reach
+the server must be valid in i3cm's terms, not only the last one of a push. A state with a write
+error is refused; a state with a finding (a rule across several files is violated) is accepted
+today and the finding is reported. How the premise is read is open: whether variants that check
+every intermediate state without keeping it as a version, or that do not keep intermediate
+commits at all, meet it; and whether a state with a finding is valid.
 
 Where and when that is checked is the open core question. Four approaches, with variants, are
 described as equals, in the same structure, without a recommendation:
@@ -25,11 +27,12 @@ described as equals, in the same structure, without a recommendation:
    for plain git (2b).
 3. On top of the mounted file system, where every write is checked as today: a tool with
    git-like operations (3a), plain git over the mount (3b), or the git directory on a mount (3c).
-4. Mixed forms: an optional early check plus a binding one (4a to 4d).
+4. Mixed forms: an advisory step plus a binding check, or two paths side by side (4a to 4d).
 
 The core question was first put up for comments in
 [Discussion #41](https://github.com/orgs/i3cm-org/discussions/41); where it and these pages
-differ, these pages are the current state.
+differ, these pages are the current state. The terms used (order, version, room, profile,
+session, kernel, finding) are explained at the start of the [concept](concept.md).
 
 ## Where to start
 
@@ -48,13 +51,14 @@ differ, these pages are the current state.
 | The git path is independent of the other access paths; a tool on top of the mounted file system alone is a valid outcome | accepted | [0001](decisions/0001-git-is-an-independent-access-path.md) |
 | Where a git remote exists: the agent's token as the password (git's password authentication over HTTP, in practice HTTPS), with the permissions of the session's profiles | accepted | [0002](decisions/0002-agents-token-as-password.md) |
 | History is never rewritten, in general; redaction purges content and never rewrites git history; the server refuses non-fast-forward pushes, local rewriting before a push stays the client's business | accepted | [0003](decisions/0003-history-is-never-rewritten.md) |
-| Premise: every state that can reach the server must be valid in i3cm's terms (write error refused, finding reported) | set | [0004, premise](decisions/0004-where-integrity-is-checked.md#premise) |
+| Premise: every state that can reach the server must be valid in i3cm's terms | accepted | [0004, premise](decisions/0004-where-integrity-is-checked.md#premise) |
 
 ## What is open
 
 | Topic | State | Record |
 |---|---|---|
 | Where integrity is checked: on push, on commit, on write, or a mixed form | open | [0004](decisions/0004-where-integrity-is-checked.md) |
+| How the premise is read: which variants meet it, and whether a state with a finding is valid | open | [0004, premise](decisions/0004-where-integrity-is-checked.md#premise) |
 | One repository per session | proposed | [0005](decisions/0005-one-repository-per-session.md) |
 | How redaction works on the git path | open | [concept.md](concept.md#73-redaction), [Discussion #21](https://github.com/orgs/i3cm-org/discussions/21) |
 | How a rejected commit is reported and what the agent does next | open | [concept.md](concept.md#74-further-open-points) |

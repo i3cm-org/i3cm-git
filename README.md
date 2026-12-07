@@ -39,15 +39,17 @@ i3cm checks every change on the server: an order (one atomic change) is either v
 and becomes a new version, or it is rejected. A git commit, however, is made on the client without
 the server, and it is an intermediate state that the next push transfers to the server. In i3cm's
 terms every state that can reach the server must therefore be valid, not only the last one of a
-push. That premise is set. Where and when that is checked is the open question this repository
-works on. Four approaches, with variants, are described as equals; none is preferred.
+push. That premise is set; how it is read, and where and when it is checked, is the open
+question this repository works on. Four approaches, with variants, are described as equals;
+none is preferred.
 
 ## Documentation
 
 The reference documentation is in [docs/](docs/README.md):
 
-- [docs/concept.md](docs/concept.md): the three existing access paths, how i3cm objects map onto
-  git, the core question, the four approaches with their variants and what a decision needs.
+- [docs/concept.md](docs/concept.md): the terms used, the three existing access paths, how i3cm
+  objects map onto git, the core question, the four approaches with their variants and what a
+  decision needs.
 - [docs/decisions/](docs/decisions/README.md): the design decisions, decided and open.
 
 The core question was first put up for comments in

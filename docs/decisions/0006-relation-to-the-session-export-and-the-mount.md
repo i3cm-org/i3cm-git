@@ -28,7 +28,7 @@ The options are equals; the lettering is not a ranking.
 
 - **(a) An additional writing path from outside.** The git path writes from outside the mount;
   the read-only export stays as it is, next to it.
-- **(b) The git path replaces the export.** The repository of the git path is also the way to
+- **(b) The git path replaces the export** (approaches with a server-side repository). The repository of the git path is also the way to
   read a session's history in git; the separate export goes away.
 - **(c) Only the tool on top of the mounted file system** (3a or 3b). It is bound by the
   no-`.git`-in-the-mount rule; the export and the rule on two-way synchronisation stay unchanged.
