@@ -346,7 +346,7 @@ commit and avoids the problems of `checkout` on the mount.
 **Open points.** Which git-like operations 3a offers beyond the session commands. Which git
 commands are allowed in the mount (3b). Whether log and diff tools of the session can replace
 local git. How a rejection is reported when `git checkout` writes 200 files. Whether 3c works at
-all (experiment E6).
+all (experiment E7).
 
 ### 4.4 Approach 4: mixed forms
 
@@ -483,7 +483,9 @@ errors only. All entries are *to be verified*.
 - **E5.** A prototype commit command as a thin wrapper; the list of git commands that create
   commits (`rebase`, `--amend`, `cherry-pick`, `merge`) and what the wrapper must intercept;
   compared with a `reference-transaction` hook and a remote helper.
-- **E6.** A git directory on a mount (3c): commit, `rebase`, `gc`, packs and `packed-refs`; what
+- **E6.** A prototype remote helper (2b): `fetch` with generated commits, `push` as one order per
+  commit, and how refusals and partial acceptance are reported back to git.
+- **E7.** A git directory on a mount (3c): commit, `rebase`, `gc`, packs and `packed-refs`; what
   the agent sees when a ref update is refused.
 - Mixed forms 4b and 4c need no experiment of their own; they follow from E1 to E3.
 
